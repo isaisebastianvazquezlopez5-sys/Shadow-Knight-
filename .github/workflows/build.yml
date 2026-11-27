@@ -1,0 +1,21 @@
+name: Crear EXE
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Construir
+        shell: pwsh
+        run: |
+          Expand-Archive ShadowKnight-Windows.zip -DestinationPath .
+          cd ShadowKnight-Windows
+          npm install
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShadowKnight-Windows-exe
+          path: ShadowKnight-Windows/dist/ShadowKnight-win32-x64
